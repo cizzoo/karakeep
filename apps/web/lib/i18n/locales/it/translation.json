@@ -1005,7 +1005,31 @@
     "crawling_in_progress": "Recupero del contenuto della pagina…",
     "continue_reading": "Continua da dove hai lasciato",
     "continue_reading_percent": "Continua da dove hai lasciato ({{percent}}%)",
-    "continue_button": "Continua"
+    "continue_button": "Continua",
+    "pdf": {
+      "save": "Salva in Karakeep",
+      "unsaved_changes": "Modifiche non salvate",
+      "saved": "PDF e annotazioni salvati",
+      "save_failed": "Salvataggio del PDF non riuscito",
+      "annotations_title": "Annotazioni PDF ({{count}})",
+      "page": "Pagina {{page}}",
+      "types": {
+        "highlight": "Evidenziazione",
+        "underline": "Sottolineatura",
+        "squiggly": "Sottolineatura ondulata",
+        "strikeout": "Barrato",
+        "freetext": "Testo",
+        "ink": "Disegno",
+        "stamp": "Immagine",
+        "text": "Nota",
+        "square": "Rettangolo",
+        "circle": "Ellisse",
+        "line": "Linea",
+        "polygon": "Poligono",
+        "polyline": "Spezzata",
+        "caret": "Inserimento"
+      }
+    }
   },
   "toasts": {
     "bookmarks": {

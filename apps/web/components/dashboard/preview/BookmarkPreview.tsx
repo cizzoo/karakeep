@@ -40,6 +40,7 @@ import ActionBar from "./ActionBar";
 import { AssetContentSection } from "./AssetContentSection";
 import AttachmentBox from "./AttachmentBox";
 import HighlightsBox from "./HighlightsBox";
+import PdfAnnotationsBox from "./PdfAnnotationsBox";
 import LinkContentSection from "./LinkContentSection";
 import { NoteEditor } from "./NoteEditor";
 import { TextContentSection } from "./TextContentSection";
@@ -162,6 +163,11 @@ export default function BookmarkPreview({
 
   // Check if the current user owns this bookmark
   const isOwner = session?.user?.id === bookmark.userId;
+  const hasPdf =
+    (bookmark.content.type === BookmarkTypes.ASSET &&
+      bookmark.content.assetType === "pdf") ||
+    (bookmark.content.type === BookmarkTypes.LINK &&
+      !!bookmark.content.pdfAssetId);
 
   let content;
   switch (bookmark.content.type) {
@@ -226,6 +232,7 @@ export default function BookmarkPreview({
       <Separator />
       <AttachmentBox bookmark={bookmark} readOnly={!isOwner} />
       <HighlightsBox bookmarkId={bookmark.id} readOnly={!isOwner} />
+      {hasPdf && <PdfAnnotationsBox bookmarkId={bookmark.id} />}
       <Separator />
       {isOwner && <ActionBar bookmark={bookmark} />}
     </div>

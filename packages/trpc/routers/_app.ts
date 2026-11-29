@@ -11,6 +11,7 @@ import { importSessionsRouter } from "./importSessions";
 import { invitesAppRouter } from "./invites";
 import { listsAppRouter } from "./lists";
 import { bookmarkTranslationsAppRouter } from "./bookmarkTranslations";
+import { pdfAnnotationsAppRouter } from "./pdfAnnotations";
 import { promptsAppRouter } from "./prompts";
 import { publicBookmarks } from "./publicBookmarks";
 import { rulesAppRouter } from "./rules";
@@ -33,6 +34,7 @@ export const appRouter = router({
   backups: backupsAppRouter,
   highlights: highlightsAppRouter,
   bookmarkTranslations: bookmarkTranslationsAppRouter,
+  pdfAnnotations: pdfAnnotationsAppRouter,
   importSessions: importSessionsRouter,
   webhooks: webhooksAppRouter,
   assets: assetsAppRouter,

@@ -329,6 +329,9 @@ export const enum AssetTypes {
   LINK_VIDEO = "linkVideo",
   LINK_HTML_CONTENT = "linkHtmlContent",
   BOOKMARK_ASSET = "bookmarkAsset",
+  // The untouched copy of a PDF, kept the first time the user saves an
+  // annotated version of it from the PDF viewer.
+  ORIGINAL_PDF = "originalPdf",
   USER_UPLOADED = "userUploaded",
   AVATAR = "avatar",
   BACKUP = "backup",
@@ -351,6 +354,7 @@ export const assets = sqliteTable(
         AssetTypes.LINK_VIDEO,
         AssetTypes.LINK_HTML_CONTENT,
         AssetTypes.BOOKMARK_ASSET,
+        AssetTypes.ORIGINAL_PDF,
         AssetTypes.USER_UPLOADED,
         AssetTypes.AVATAR,
         AssetTypes.BACKUP,
@@ -406,6 +410,47 @@ export const highlights = sqliteTable(
   (tb) => [
     index("highlights_bookmarkId_idx").on(tb.bookmarkId),
     index("highlights_userId_idx").on(tb.userId),
+  ],
+);
+
+// Annotations made in the PDF viewer. The PDF file itself is the source of
+// truth (annotations are written into it on save); this table mirrors them so
+// they can be listed and searched without parsing the file. It is fully
+// rewritten on every save.
+export const pdfAnnotations = sqliteTable(
+  "pdfAnnotations",
+  {
+    id: text("id")
+      .notNull()
+      .primaryKey()
+      .$defaultFn(() => createId()),
+    bookmarkId: text("bookmarkId")
+      .notNull()
+      .references(() => bookmarks.id, {
+        onDelete: "cascade",
+      }),
+    userId: text("userId")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    // The asset (PDF file) these annotations were extracted from.
+    assetId: text("assetId").notNull(),
+    // 0-based page index.
+    pageIndex: integer("pageIndex").notNull(),
+    // Lowercased PDF annotation subtype (highlight, freetext, ink, ...).
+    type: text("type").notNull(),
+    // Hex color (#rrggbb), if the annotation has one.
+    color: text("color"),
+    // Highlighted text for markup annotations, typed text for free text ones.
+    text: text("text"),
+    // Comment attached to the annotation.
+    note: text("note"),
+    // [x1, y1, x2, y2] in PDF user space, JSON encoded.
+    rect: text("rect").notNull(),
+    createdAt: createdAtField(),
+  },
+  (tb) => [
+    index("pdfAnnotations_bookmarkId_idx").on(tb.bookmarkId),
+    index("pdfAnnotations_userId_idx").on(tb.userId),
   ],
 );
 

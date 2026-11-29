@@ -1062,6 +1062,30 @@
     "tabs": {
       "content": "Content",
       "details": "Details"
+    },
+    "pdf": {
+      "save": "Save to Karakeep",
+      "unsaved_changes": "Unsaved changes",
+      "saved": "PDF and annotations saved",
+      "save_failed": "Failed to save the PDF",
+      "annotations_title": "PDF annotations ({{count}})",
+      "page": "Page {{page}}",
+      "types": {
+        "highlight": "Highlight",
+        "underline": "Underline",
+        "squiggly": "Squiggly underline",
+        "strikeout": "Strikethrough",
+        "freetext": "Text",
+        "ink": "Drawing",
+        "stamp": "Image",
+        "text": "Note",
+        "square": "Rectangle",
+        "circle": "Ellipse",
+        "line": "Line",
+        "polygon": "Polygon",
+        "polyline": "Polyline",
+        "caret": "Insertion"
+      }
     }
   },
   "editor": {

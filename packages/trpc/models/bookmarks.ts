@@ -312,6 +312,7 @@ export class Bookmark extends BareBookmark {
     const PRIVACY_REDACTED_ASSET_TYPES = new Set<AssetTypes>([
       AssetTypes.USER_UPLOADED,
       AssetTypes.BOOKMARK_ASSET,
+      AssetTypes.ORIGINAL_PDF,
     ]);
 
     const bookmark = await ctx.db.query.bookmarks.findFirst({

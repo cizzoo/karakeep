@@ -73,3 +73,6 @@ auth_failures.log
 .codex
 .claude/worktrees
 jean.json
+
+# Vendored PDF.js viewer (apps/web/public/pdfjs)
+!apps/web/public/pdfjs/build

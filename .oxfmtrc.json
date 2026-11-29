@@ -36,6 +36,7 @@
     "**/migrations/**",
     "packages/open-api/karakeep-openapi-spec.json",
     "package-lock.json",
-    "yarn.lock"
+    "yarn.lock",
+    "**/public/pdfjs/**"
   ]
 }

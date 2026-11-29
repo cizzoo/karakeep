@@ -104,6 +104,7 @@ export const zAssetTypesSchema = z.enum([
   "fullPageArchive",
   "video",
   "bookmarkAsset",
+  "originalPdf",
   "precrawledArchive",
   "userUploaded",
   "avatar",

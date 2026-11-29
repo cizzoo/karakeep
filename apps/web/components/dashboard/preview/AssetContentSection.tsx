@@ -9,10 +9,13 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { useSession } from "@/lib/auth/client";
 import { useTranslation } from "@/lib/i18n/client";
 
 import { BookmarkTypes, ZBookmark } from "@karakeep/shared/types/bookmarks";
 import { getAssetUrl } from "@karakeep/shared/utils/assetUtils";
+
+import PdfViewer from "./PdfViewer";
 
 // 20 MB
 const BIG_FILE_SIZE = 20 * 1024 * 1024;
@@ -22,6 +25,7 @@ function PDFContentSection({ bookmark }: { bookmark: ZBookmark }) {
     throw new Error("Invalid content type");
   }
   const { t } = useTranslation();
+  const { data: session } = useSession();
 
   const initialSection = useMemo(() => {
     if (bookmark.content.type != BookmarkTypes.ASSET) {
@@ -56,11 +60,12 @@ function PDFContentSection({ bookmark }: { bookmark: ZBookmark }) {
         />
       </div>
     ) : (
-      <embed
-        title={bookmark.content.assetId}
-        type="application/pdf"
-        className="h-full w-full"
-        src={getAssetUrl(bookmark.content.assetId)}
+      <PdfViewer
+        bookmarkId={bookmark.id}
+        assetId={bookmark.content.assetId}
+        fileName={bookmark.content.fileName}
+        canSave={session?.user?.id === bookmark.userId}
+        className="min-h-0 flex-1"
       />
     );
 
