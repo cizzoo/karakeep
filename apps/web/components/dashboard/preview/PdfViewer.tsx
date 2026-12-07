@@ -2,12 +2,13 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ActionButton } from "@/components/ui/action-button";
+import { Button } from "@/components/ui/button";
 import { toast } from "@/components/ui/sonner";
 import { useTranslation } from "@/lib/i18n/client";
 import { extractPdfAnnotations, PdfJsLib } from "@/lib/pdf/extractAnnotations";
 import { cn } from "@/lib/utils";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Save } from "lucide-react";
+import { Maximize2, Minimize2, Save } from "lucide-react";
 import { useTheme } from "next-themes";
 
 import { useTRPC } from "@karakeep/shared-react/trpc";
@@ -85,6 +86,8 @@ export default function PdfViewer({
   const queryClient = useQueryClient();
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const [isDirty, setIsDirty] = useState(false);
+  // Expands the viewer over the whole browser window (not the Fullscreen API).
+  const [isMaximized, setIsMaximized] = useState(false);
   const [viewerSrc, setViewerSrc] = useState<{
     assetId: string;
     url: string;
@@ -158,6 +161,24 @@ export default function PdfViewer({
     return () => window.removeEventListener(PDF_GOTO_PAGE_EVENT, onGotoPage);
   }, [bookmarkId, getViewerWindow]);
 
+  // Escape restores the viewer instead of closing the preview dialog: listen
+  // on window in the capture phase, before Radix's document listener.
+  useEffect(() => {
+    if (!isMaximized) {
+      return;
+    }
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.stopPropagation();
+        e.preventDefault();
+        setIsMaximized(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown, { capture: true });
+    return () =>
+      window.removeEventListener("keydown", onKeyDown, { capture: true });
+  }, [isMaximized]);
+
   const { mutateAsync: saveAnnotations } = useMutation(
     api.pdfAnnotations.save.mutationOptions(),
   );
@@ -225,14 +246,23 @@ export default function PdfViewer({
   });
 
   return (
-    <div className={cn("flex h-full w-full flex-col gap-2", className)}>
-      {canSave && (
-        <div className="flex items-center justify-end gap-3">
-          {isDirty && (
-            <span className="text-sm text-muted-foreground">
-              {t("preview.pdf.unsaved_changes")}
-            </span>
-          )}
+    <div
+      // Toggling classes (not moving the node) keeps the iframe mounted, so
+      // unsaved annotations survive maximizing and restoring.
+      data-pdf-maximized={isMaximized ? "" : undefined}
+      className={cn(
+        "flex h-full w-full flex-col gap-2",
+        className,
+        isMaximized && "fixed inset-0 z-50 h-auto bg-background p-2",
+      )}
+    >
+      <div className="flex items-center justify-end gap-3">
+        {canSave && isDirty && (
+          <span className="text-sm text-muted-foreground">
+            {t("preview.pdf.unsaved_changes")}
+          </span>
+        )}
+        {canSave && (
           <ActionButton
             size="sm"
             variant={isDirty ? "default" : "outline"}
@@ -243,8 +273,23 @@ export default function PdfViewer({
             <Save className="mr-2 size-4" />
             {t("preview.pdf.save")}
           </ActionButton>
-        </div>
-      )}
+        )}
+        <Button
+          size="sm"
+          variant="outline"
+          onClick={() => setIsMaximized((v) => !v)}
+          title={t(
+            isMaximized ? "preview.pdf.restore" : "preview.pdf.maximize",
+          )}
+        >
+          {isMaximized ? (
+            <Minimize2 className="mr-2 size-4" />
+          ) : (
+            <Maximize2 className="mr-2 size-4" />
+          )}
+          {t(isMaximized ? "preview.pdf.restore" : "preview.pdf.maximize")}
+        </Button>
+      </div>
       <iframe
         // A new asset means a new document: remount instead of navigating so
         // the old viewer instance is fully torn down.

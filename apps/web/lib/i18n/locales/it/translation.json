@@ -1007,6 +1007,8 @@
     "continue_reading_percent": "Continua da dove hai lasciato ({{percent}}%)",
     "continue_button": "Continua",
     "pdf": {
+      "maximize": "Ingrandisci",
+      "restore": "Riduci",
       "save": "Salva in Karakeep",
       "unsaved_changes": "Modifiche non salvate",
       "saved": "PDF e annotazioni salvati",

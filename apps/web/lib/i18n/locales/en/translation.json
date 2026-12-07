@@ -1064,6 +1064,8 @@
       "details": "Details"
     },
     "pdf": {
+      "maximize": "Maximize",
+      "restore": "Restore",
       "save": "Save to Karakeep",
       "unsaved_changes": "Unsaved changes",
       "saved": "PDF and annotations saved",

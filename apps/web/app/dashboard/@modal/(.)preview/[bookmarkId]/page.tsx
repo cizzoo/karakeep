@@ -34,7 +34,9 @@ export default function BookmarkPreviewPage(props: {
         </DialogHeader>
       </VisuallyHidden>
       <DialogContent
-        className="h-[90%] max-w-[90%] overflow-hidden rounded-xl p-0"
+        // A maximized PDF viewer is `position: fixed`; the dialog's centering
+        // transform would make it relative to the dialog instead of the window.
+        className="h-[90%] max-w-[90%] overflow-hidden rounded-xl p-0 [&:has([data-pdf-maximized])]:!transform-none"
         hideCloseBtn={true}
         onOpenAutoFocus={(e) => e.preventDefault()}
       >
